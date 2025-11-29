@@ -1,0 +1,23 @@
+[{
+	"resource": "/e:/Work/1Study/second_year_part1/project/MedExamEasy/frontend_ver2/soil-survey-web/apps/web-ele/src/views/operations/announcements/index.vue",
+	"owner": "typescript",
+	"code": "2322",
+	"severity": 8,
+	"message": "不能将类型“\"\" | \"success\" | \"info\"”分配给类型“EpPropMergeType<StringConstructor, \"success\" | \"warning\" | \"info\" | \"primary\" | \"danger\", unknown> | undefined”。\n  不能将类型“\"\"”分配给类型“EpPropMergeType<StringConstructor, \"success\" | \"warning\" | \"info\" | \"primary\" | \"danger\", unknown> | undefined”。",
+	"source": "ts-plugin",
+	"startLineNumber": 14,
+	"startColumn": 21,
+	"endLineNumber": 14,
+	"endColumn": 25,
+	"relatedInformation": [
+		{
+			"startLineNumber": 41,
+			"startColumn": 14,
+			"endLineNumber": 41,
+			"endColumn": 18,
+			"message": "所需类型来自属性 \"type\"，在此处的 \"Partial<{ readonly round: boolean; readonly type: EpPropMergeType<StringConstructor, \"success\" | \"warning\" | \"info\" | \"primary\" | \"danger\", unknown>; readonly effect: EpPropMergeType<...>; readonly closable: boolean; readonly disableTransitions: boolean; readonly hit: boolean; }> & Omit<...> & Record<...>\" 类型上声明该属性",
+			"resource": "/E:/Work/1Study/second_year_part1/project/MedExamEasy/frontend_ver2/soil-survey-web/node_modules/.pnpm/element-plus@2.9.6_vue@3.5.13_typescript@5.8.2_/node_modules/element-plus/es/components/tag/src/tag.vue.d.ts"
+		}
+	],
+	"origin": "extHost1"
+}]
