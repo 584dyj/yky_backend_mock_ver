@@ -1,0 +1,36 @@
+login.vue:75 [Vue warn]: Unhandled error during execution of component event handler 
+  at <AuthenticationLogin form-schema= (4) [{…}, {…}, {…}, {…}] loading=false onSubmit=fn  ... > 
+  at <Login onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) {__v_skip: true} > key="/auth/login"  ... > 
+  at <KeepAlive include= ['Login'] > 
+  at <BaseTransition mode="out-in" appear=true persisted=false  ... > 
+  at <Transition appear="" mode="out-in" name="slide-right" > 
+  at <RouterView > 
+  at <AuthenticationFormView key=5 class="min-h-full w-[34%] flex-1" > 
+  at <Authentication app-name="医考易数据分析管理系统" logo="https://unpkg.com/@vbenjs/static-source@0.1.7/source/logo-v1.webp" page-description="可视化、轻量、高效的数据管理平台"  ... > 
+  at <Auth onVnodeUnmounted=fn<onVnodeUnmounted> ref=Ref< Proxy(Object) {__v_skip: true} > > 
+  at <RouterView > 
+  at <ElConfigProvider locale= {name: 'zh-cn', el: {…}} > 
+  at <App>
+warn$1 @ chunk-GI5RXSOE.js?v=c37fb1cc:1872
+logError @ chunk-GI5RXSOE.js?v=c37fb1cc:2020
+handleError @ chunk-GI5RXSOE.js?v=c37fb1cc:2012
+（匿名） @ chunk-GI5RXSOE.js?v=c37fb1cc:1966
+Promise.catch
+callWithAsyncErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1965
+emit @ chunk-GI5RXSOE.js?v=c37fb1cc:7076
+（匿名） @ chunk-GI5RXSOE.js?v=c37fb1cc:8604
+handleSubmit @ login.vue:75
+await in handleSubmit
+callWithErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1956
+callWithAsyncErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1963
+invoker @ chunk-GI5RXSOE.js?v=c37fb1cc:10954
+login:1 Uncaught (in promise) {token: 'eyJhbGciOiJIUzUxMiJ9.eyJhdXRob3JpdGllcyI6W3siYXV0a…hyx1L6I68oW10WHRrcw4iQ_jit8RNETR9uFjHF-sRS0OiENmg', refreshToken: 'd1e9fc1f-fca2-4603-a452-f73e837009bd', userInfo: {…}}
+Promise.catch
+callWithAsyncErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1965
+emit @ chunk-GI5RXSOE.js?v=c37fb1cc:7076
+（匿名） @ chunk-GI5RXSOE.js?v=c37fb1cc:8604
+handleSubmit @ login.vue:75
+await in handleSubmit
+callWithErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1956
+callWithAsyncErrorHandling @ chunk-GI5RXSOE.js?v=c37fb1cc:1963
+invoker @ chunk-GI5RXSOE.js?v=c37fb1cc:10954
