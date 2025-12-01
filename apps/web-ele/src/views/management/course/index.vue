@@ -2,9 +2,10 @@
   <div class="p-4 course-management">
     <!-- 顶部操作区 -->
     <div class="flex items-center justify-between mb-4">
-      <div>
-      </div>
-      <ElButton type="primary" :icon="Plus" @click="handleAdd">添加新课程</ElButton>
+      <div></div>
+      <ElButton type="primary" :icon="Plus" @click="handleAdd">{{
+        t('management.course.add')
+      }}</ElButton>
     </div>
 
     <!-- 课程列表卡片 -->
@@ -19,14 +20,14 @@
                 :alt="course.title"
                 class="w-full h-full object-cover rounded-t-md"
                 @error="handleImageError"
-              >
+              />
             </div>
           </template>
           <div>
             <div class="flex items-center justify-between">
               <h3 class="text-lg font-semibold">{{ course.title }}</h3>
               <ElTag :type="course.status === 'published' ? 'success' : 'info'">
-                {{ course.status === 'published' ? '已上架' : '已下架' }}
+                {{ t('management.course.status.' + course.status) }}
               </ElTag>
             </div>
             <p class="text-sm text-gray-600 mt-2 h-12 overflow-hidden">{{ course.description }}</p>
@@ -40,7 +41,7 @@
                 plain
                 @click="handleStatusChange(course)"
               >
-                上架课程
+                {{ t('management.course.publish') }}
               </ElButton>
               <ElButton
                 v-if="course.status === 'published'"
@@ -49,11 +50,15 @@
                 plain
                 @click="handleStatusChange(course)"
               >
-                下架课程
+                {{ t('management.course.unpublish') }}
               </ElButton>
               <div class="flex items-center gap-4">
-                <ElLink type="primary" @click="handleEdit(course)">修改信息</ElLink>
-                <ElLink type="danger" @click="handleDelete(course.id)">删除课程</ElLink>
+                <ElLink type="primary" @click="handleEdit(course)">{{
+                  t('management.course.editInfo')
+                }}</ElLink>
+                <ElLink type="danger" @click="handleDelete(course.id)">{{
+                  t('management.course.delete')
+                }}</ElLink>
               </div>
             </div>
           </template>
@@ -64,27 +69,30 @@
     <!-- 添加/编辑课程的对话框 -->
     <ElDialog
       v-model="dialogVisible"
-      :title="dialogMode === 'add' ? '添加新课程' : '编辑课程'"
+      :title="t(dialogMode === 'add' ? 'management.course.add' : 'management.course.edit')"
       width="500px"
       @close="handleCancel"
     >
       <ElForm ref="formRef" :model="courseForm" :rules="formRules" label-width="100px">
-        <ElFormItem label="课程标题" prop="title">
-          <ElInput v-model="courseForm.title" placeholder="请输入课程标题" />
+        <ElFormItem :label="t('management.course.titleLabel')" prop="title">
+          <ElInput
+            v-model="courseForm.title"
+            :placeholder="t('management.course.titlePlaceholder')"
+          />
         </ElFormItem>
-        <ElFormItem label="课程描述" prop="description">
+        <ElFormItem :label="t('management.course.descriptionLabel')" prop="description">
           <ElInput
             v-model="courseForm.description"
             type="textarea"
             :rows="3"
-            placeholder="请输入课程描述"
+            :placeholder="t('management.course.descriptionPlaceholder')"
           />
         </ElFormItem>
       </ElForm>
       <template #footer>
         <span class="dialog-footer">
-          <ElButton @click="handleCancel">取 消</ElButton>
-          <ElButton type="primary" @click="handleConfirm">确 定</ElButton>
+          <ElButton @click="handleCancel">{{ t('common.cancel') }}</ElButton>
+          <ElButton type="primary" @click="handleConfirm">{{ t('common.confirm') }}</ElButton>
         </span>
       </template>
     </ElDialog>
@@ -108,7 +116,10 @@ import {
 } from 'element-plus';
 import type { FormInstance, FormRules } from 'element-plus';
 import { Plus } from '@element-plus/icons-vue';
-import { ref, reactive } from 'vue';
+import { ref, reactive, computed } from 'vue';
+import { useI18n } from '@vben/locales';
+
+const { t } = useI18n();
 
 // --- 改造点 3: 更新数据接口和模拟数据 ---
 interface Course {
@@ -120,12 +131,48 @@ interface Course {
 }
 
 const mockCourses = ref<Course[]>([
-  { id: 1, title: '内科学', description: '系统阐述内科学常见疾病的病因...', status: 'published', coverImage: '大纲对齐.png' },
-  { id: 2, title: '药理学', description: '研究药物与机体相互作用及其规律...', status: 'published', coverImage: '风险预警.png' },
-  { id: 3, title: '儿科学', description: '全面系统地阐述了儿科疾病的诊断...', status: 'unpublished', coverImage: '教师管理.png' },
-  { id: 4, title: '外科学', description: '是临床医学的一个重要学科...', status: 'published', coverImage: '考试管理.png' },
-  { id: 5, title: '病理学', description: '研究疾病发生的原因、发生机制...', status: 'unpublished', coverImage: '课程管理.png' },
-  { id: 6, title: '解剖学', description: '是研究正常人体形态结构的科学...', status: 'unpublished', coverImage: '日常练习.png' },
+  {
+    id: 1,
+    title: t('management.course.mockData.title1'),
+    description: t('management.course.mockData.desc1'),
+    status: 'published',
+    coverImage: '大纲对齐.png',
+  },
+  {
+    id: 2,
+    title: t('management.course.mockData.title2'),
+    description: t('management.course.mockData.desc2'),
+    status: 'published',
+    coverImage: '风险预警.png',
+  },
+  {
+    id: 3,
+    title: t('management.course.mockData.title3'),
+    description: t('management.course.mockData.desc3'),
+    status: 'unpublished',
+    coverImage: '教师管理.png',
+  },
+  {
+    id: 4,
+    title: t('management.course.mockData.title4'),
+    description: t('management.course.mockData.desc4'),
+    status: 'published',
+    coverImage: '考试管理.png',
+  },
+  {
+    id: 5,
+    title: t('management.course.mockData.title5'),
+    description: t('management.course.mockData.desc5'),
+    status: 'unpublished',
+    coverImage: '课程管理.png',
+  },
+  {
+    id: 6,
+    title: t('management.course.mockData.title6'),
+    description: t('management.course.mockData.desc6'),
+    status: 'unpublished',
+    coverImage: '日常练习.png',
+  },
 ]);
 
 // --- 对话框和表单相关状态 ---
@@ -142,26 +189,52 @@ const courseForm = reactive<Partial<Course>>({
   coverImage: '', // 添加字段
 });
 
-const formRules: FormRules = {
-  title: [{ required: true, message: '课程标题不能为空', trigger: 'blur' }],
-  description: [{ required: true, message: '课程描述不能为空', trigger: 'blur' }],
-};
+const formRules = computed((): FormRules => {
+  return {
+    title: [
+      {
+        required: true,
+        message: t('management.course.validation.titleRequired'),
+        trigger: 'blur',
+      },
+    ],
+    description: [
+      {
+        required: true,
+        message: t('management.course.validation.descriptionRequired'),
+        trigger: 'blur',
+      },
+    ],
+  };
+});
 
 // --- CRUD 函数 ---
 
 const handleStatusChange = (course: Course) => {
-  const actionText = course.status === 'published' ? '下架' : '上架';
-  ElMessageBox.confirm(`确定要${actionText}《${course.title}》这门课程吗？`, '状态变更确认', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning',
-  }).then(() => {
-    const targetCourse = mockCourses.value.find(c => c.id === course.id);
-    if (targetCourse) {
-      targetCourse.status = targetCourse.status === 'published' ? 'unpublished' : 'published';
-      ElMessage({ type: 'success', message: `${actionText}成功!` });
-    }
-  }).catch(() => {});
+  const actionText = t(
+    course.status === 'published' ? 'management.course.unpublish' : 'management.course.publish',
+  );
+  ElMessageBox.confirm(
+    t('management.course.confirmStatusChange', { action: actionText, title: course.title }),
+    t('management.course.confirmStatusChangeTitle'),
+    {
+      confirmButtonText: t('common.confirm'),
+      cancelButtonText: t('common.cancel'),
+      type: 'warning',
+    },
+  )
+    .then(() => {
+      const targetCourse = mockCourses.value.find((c) => c.id === course.id);
+      if (targetCourse) {
+        targetCourse.status =
+          targetCourse.status === 'published' ? 'unpublished' : 'published';
+        ElMessage({
+          type: 'success',
+          message: t('management.course.statusChangeSuccess', { action: actionText }),
+        });
+      }
+    })
+    .catch(() => {});
 };
 
 const handleAdd = () => {
@@ -182,14 +255,16 @@ const handleEdit = (course: Course) => {
 };
 
 const handleDelete = (id: number) => {
-  ElMessageBox.confirm('确定要删除这门课程吗？此操作不可撤销。', '警告', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
+  ElMessageBox.confirm(t('management.course.confirmDelete'), t('common.warning'), {
+    confirmButtonText: t('common.confirm'),
+    cancelButtonText: t('common.cancel'),
     type: 'warning',
-  }).then(() => {
-    mockCourses.value = mockCourses.value.filter(c => c.id !== id);
-    ElMessage({ type: 'success', message: '删除成功!' });
-  }).catch(() => {});
+  })
+    .then(() => {
+      mockCourses.value = mockCourses.value.filter((c) => c.id !== id);
+      ElMessage({ type: 'success', message: t('management.course.deleteSuccess') });
+    })
+    .catch(() => {});
 };
 
 // 改造点 5: 更新 handleConfirm 逻辑
@@ -205,17 +280,17 @@ const handleConfirm = async () => {
           status: 'unpublished',
           coverImage: courseForm.coverImage!, // 保存封面图
         });
-        ElMessage.success('课程添加成功！');
+        ElMessage.success(t('management.course.addSuccess'));
       } else {
-        const index = mockCourses.value.findIndex(c => c.id === courseForm.id);
+        const index = mockCourses.value.findIndex((c) => c.id === courseForm.id);
         if (index !== -1) {
           mockCourses.value[index] = { ...mockCourses.value[index], ...courseForm } as Course;
         }
-        ElMessage.success('课程更新成功！');
+        ElMessage.success(t('management.course.updateSuccess'));
       }
       dialogVisible.value = false;
     } else {
-      ElMessage.error('请检查表单输入！');
+      ElMessage.error(t('management.course.formError'));
     }
   });
 };
@@ -230,7 +305,6 @@ const handleImageError = (event: Event) => {
   // 当图片加载失败时，显示一个默认的占位图
   (event.target as HTMLImageElement).src = '/111.png'; // 确保 public 目录下有这个文件
 };
-
 </script>
 
 <style scoped>
@@ -245,5 +319,7 @@ const handleImageError = (event: Event) => {
   padding: 10px 20px;
   border-top: 1px solid var(--el-card-border-color);
 }
-.el-col { margin-bottom: 16px; }
+.el-col {
+  margin-bottom: 16px;
+}
 </style>

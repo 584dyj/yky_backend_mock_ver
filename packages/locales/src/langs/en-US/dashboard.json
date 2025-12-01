@@ -1,0 +1,87 @@
+{
+  "workspace": {
+    "header": {
+      "greeting": "Good morning, {name}, start your day's work!",
+      "weather": "Sunny today, 20℃ - 32℃!"
+    },
+    "project": {
+      "title": "Projects",
+      "item1": { "content": "Don't wait for opportunity, create it.", "group": "Open Source Group" },
+      "item2": { "content": "The present you determines the future you.", "group": "Algorithm Group" },
+      "item3": { "content": "No talent is more important than hard work.", "group": "Slacking at Work" },
+      "item4": { "content": "Enthusiasm and desire can overcome all difficulties.", "group": "UI Group" },
+      "item5": { "content": "A healthy body is the cornerstone of achieving goals.", "group": "Tech Gurus" },
+      "item6": { "content": "The road is made by walking, not by thinking.", "group": "Architecture Group" }
+    },
+    "quickNav": {
+      "title": "Quick Navigation",
+      "item1": { "title": "Home" },
+      "item2": { "title": "Dashboard" },
+      "item3": { "title": "Components" },
+      "item4": { "title": "System Management" },
+      "item5": { "title": "Permission Management" },
+      "item6": { "title": "Charts" }
+    },
+    "todo": {
+      "title": "To-Do",
+      "item1": { "content": "Review the front-end code recently submitted to the Git repository to ensure code quality and specifications.", "title": "Review front-end code submissions" },
+      "item2": { "content": "Check and optimize system performance to reduce CPU usage.", "title": "System performance optimization" },
+      "item3": { "content": "Conduct a system security check to ensure there are no security vulnerabilities or unauthorized access.", "title": "Security check" },
+      "item4": { "content": "Update all npm dependencies in the project to ensure the latest versions are used.", "title": "Update project dependencies" },
+      "item5": { "content": "Fix the page UI display issues reported by users to ensure consistent display in different browsers.", "title": "Fix UI display issues" }
+    },
+    "trends": {
+      "title": "Latest Trends",
+      "item1": { "content": "created project <a>Vue</a> in <a>Open Source Group</a>", "date": "just now", "title": "William" },
+      "item2": { "content": "followed <a>William</a>", "date": "1 hour ago", "title": "Ewan" },
+      "item3": { "content": "posted a <a>personal update</a>", "date": "1 day ago", "title": "Chris" },
+      "item4": { "content": "published an article <a>How to write a Vite plugin</a>", "date": "2 days ago", "title": "Vben" },
+      "item5": { "content": "replied to <a>Jack</a>'s question <a>How to optimize a project?</a>", "date": "3 days ago", "title": "Pete" },
+      "item6": { "content": "closed the issue <a>How to run the project</a>", "date": "1 week ago", "title": "Jack" },
+      "item7": { "content": "posted a <a>personal update</a>", "title": "William" },
+      "item8": { "content": "pushed code to <a>Github</a>", "title": "William" },
+      "item9": { "content": "published an article <a>How to use Admin Vben</a>", "title": "Vben" }
+    },
+    "visitsSource": {
+      "title": "Visits Source"
+    }
+  },
+  "analytics": {
+    "userCount": "User Count",
+    "totalUserCount": "Total User Count",
+    "visits": "Visits",
+    "totalVisits": "Total Visits",
+    "downloads": "Exam Paper Published",
+    "totalDownloads": "Total Exam Papers Published",
+    "usage": "Usage",
+    "totalUsage": "Total Usage",
+    "trafficTrend": "Traffic Trend",
+    "monthlyVisits": "Monthly Visits",
+    "visitsCount": "Visits Count",
+    "visitsSource": "Visits Source",
+    "source": {
+      "searchEngine": "Search Engine",
+      "direct": "Direct",
+      "email": "Email",
+      "unionAds": "Union Ads"
+    },
+    "sales": {
+      "outsourcing": "Outsourcing",
+      "customization": "Customization",
+      "support": "Support",
+      "remote": "Remote",
+      "businessProportion": "Business Proportion"
+    },
+    "data": {
+      "visits": "Visits",
+      "trend": "Trend",
+      "web": "Web",
+      "mobile": "Mobile",
+      "ipad": "iPad",
+      "client": "Client",
+      "thirdParty": "Third Party",
+      "other": "Other"
+    },
+    "month": "Month {month}"
+  }
+}

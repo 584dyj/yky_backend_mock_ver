@@ -7,6 +7,9 @@ import { defineOverridesPreferences } from '@vben/preferences';
  */
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
+  sidebar: {
+    width: 250,
+  },
   app: {
     name: import.meta.env.VITE_APP_TITLE,
   },

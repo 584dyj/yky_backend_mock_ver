@@ -15,7 +15,7 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         meta: {
-          title: $t('ai-center.questionReview'),
+          title: $t('ai-center.questionReview.title'),
         },
         name: 'AiQuestionReview',
         path: '/ai-center/question-review',
@@ -23,7 +23,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('ai-center.studentDashboard'),
+          title: $t('ai-center.studentDashboard.title'),
         },
         name: 'AiStudentDashboard',
         path: '/ai-center/student-dashboard',
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('ai-center.riskWarning'),
+          title: $t('ai-center.riskWarning.title'),
         },
         name: 'AiRiskWarning',
         path: '/ai-center/risk-warning',
@@ -39,7 +39,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('ai-center.syllabusAlignment'),
+          title: $t('ai-center.syllabusAlignment.title'),
         },
         name: 'AiSyllabusAlignment',
         path: '/ai-center/syllabus-alignment',

@@ -15,7 +15,7 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         meta: {
-          title: $t('assessment.dailyPractice'),
+          title: $t('assessment.dailyPractice.title'),
         },
         name: 'DailyPractice',
         path: '/assessment/daily-practice',
@@ -23,7 +23,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('assessment.examManagement'),
+          title: $t('assessment.examManagement.title'),
         },
         name: 'ExamManagement',
         path: '/assessment/exam-management',
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('assessment.mockExamCenter'),
+          title: $t('assessment.mockExamCenter.title'),
         },
         name: 'MockExamCenter',
         path: '/assessment/mock-exam-center',

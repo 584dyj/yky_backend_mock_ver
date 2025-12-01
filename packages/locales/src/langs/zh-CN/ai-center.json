@@ -1,7 +1,98 @@
 {
   "title": "AI中心",
-  "questionReview": "题目审核",
-  "studentDashboard": "学情分析",
-  "riskWarning": "学情风险",
-  "syllabusAlignment": "教材对齐"
+  "questionReview": {
+    "title": "题目审核",
+    "source": "题目来源",
+    "selectSource": "请选择来源",
+    "type": "题目类型",
+    "selectType": "请选择类型",
+    "noPending": "暂无待审核题目",
+    "unknownSource": "未知",
+    "difficulty": "难度",
+    "explanation": "解析",
+    "noExplanation": "暂无解析",
+    "approve": "通过",
+    "reject": "拒绝",
+    "editAndApprove": "修改并通过",
+    "stem": "题干",
+    "options": "选项 (每行一个)",
+    "correctAnswer": "正确答案 (如 A 或 A,B)",
+    "answerPlaceholder": "例如: A",
+    "fetchListFailed": "获取题目列表失败",
+    "fetchSourceFailed": "获取题目来源列表失败",
+    "fetchTypeFailed": "获取题目类型列表失败",
+    "approved": "已通过",
+    "rejected": "已拒绝",
+    "editedAndApproved": "已修改并通过",
+    "reviewSuccess": "题目 {action}",
+    "reviewFailed": "操作失败，请重试"
+  },
+  "studentDashboard": {
+    "title": "学情分析",
+    "filterTitle": "筛选条件",
+    "grade": "年级",
+    "selectGrade": "选择年级",
+    "grade2021": "2021级",
+    "grade2022": "2022级",
+    "major": "专业",
+    "selectMajor": "选择专业",
+    "majorClinical": "临床医学",
+    "majorAnesthesia": "麻醉学",
+    "class": "班级",
+    "selectClass": "选择班级",
+    "class5": "临床5班",
+    "class1": "麻醉1班",
+    "exam": "考试",
+    "selectExam": "选择特定考试 (可选)",
+    "examMidterm": "期中测试",
+    "examPractice": "专项练习",
+    "avgScore": "平均分",
+    "maxScore": "最高分",
+    "passRate": "及格率",
+    "topErrors": "高频错题 TOP 10",
+    "rank": "排名",
+    "questionContent": "题目内容",
+    "errorCount": "错误次数",
+    "errorRate": "错误率",
+    "scoreDistribution": "分数段分布",
+    "scoreRange": "分数段",
+    "mockData": {
+      "q1": "关于高血压的诊断标准...",
+      "q2": "心电图中的P波代表...",
+      "q3": "下列哪些药物属于β受体阻断剂?"
+    }
+  },
+  "riskWarning": {
+    "title": "学情风险",
+    "riskLevel": "风险等级",
+    "avgScore": "最近考试平均分",
+    "pushPackage": "推送学习包",
+    "levels": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "mockData": {
+      "name1": "陈静"
+    }
+  },
+  "syllabusAlignment": {
+    "title": "教材对齐",
+    "uploadSyllabus": "上传教学大纲",
+    "startAnalysis": "开始分析",
+    "chapter": "大纲章节",
+    "requirement": "要求",
+    "coverage": "题库覆盖率",
+    "questionCount": "题目数量",
+    "requirements": {
+      "master": "掌握",
+      "familiar": "熟悉",
+      "understand": "了解"
+    },
+    "mockData": {
+      "chapter1": "第一章：总论",
+      "chapter2": "第二章：心血管系统",
+      "chapter3": "第三章：呼吸系统"
+    }
+  }
 }

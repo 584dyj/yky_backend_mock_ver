@@ -2,27 +2,62 @@
   <div class="p-4 daily-practice">
     <div class="flex items-center justify-between mb-4">
       <div class="flex space-x-2">
-        <ElButton :icon="DocumentCopy" @click="importFromBank">从题库导入</ElButton>
-        <ElButton type="primary" :icon="Plus" @click="newTopic">新建专题</ElButton>
+        <ElButton :icon="DocumentCopy" @click="importFromBank">{{
+          t('assessment.dailyPractice.importFromBank')
+        }}</ElButton>
+        <ElButton type="primary" :icon="Plus" @click="newTopic">{{
+          t('assessment.dailyPractice.newTopic')
+        }}</ElButton>
       </div>
     </div>
 
     <div class="bg-white p-4 rounded">
       <ElTable :data="pagedData" :style="{ width: '100%' }" border>
-        <ElTableColumn prop="topicName" label="专题名称" />
-        <ElTableColumn prop="source" label="来源" width="120" align="center">
+        <ElTableColumn
+          prop="topicName"
+          :label="t('assessment.dailyPractice.topicName')"
+        />
+        <ElTableColumn
+          prop="source"
+          :label="t('assessment.dailyPractice.source')"
+          width="120"
+          align="center"
+        >
           <template #default="{ row }">
-            <ElTag :type="row.source === '题库导入' ? 'primary' : 'success'">{{ row.source }}</ElTag>
+            <ElTag :type="row.source === 'fromBank' ? 'primary' : 'success'">{{
+              t('assessment.dailyPractice.sourceType.' + row.source)
+            }}</ElTag>
           </template>
         </ElTableColumn>
-        <ElTableColumn prop="questionCount" label="题目数" width="100" align="center" />
-        <ElTableColumn prop="creator" label="创建人" width="120" align="center" />
-        <ElTableColumn prop="createDate" label="创建日期" width="150" align="center" />
-        <ElTableColumn label="操作" width="220" align="center" fixed="right">
+        <ElTableColumn
+          prop="questionCount"
+          :label="t('assessment.dailyPractice.questionCount')"
+          width="100"
+          align="center"
+        />
+        <ElTableColumn
+          prop="creator"
+          :label="t('assessment.dailyPractice.creator')"
+          width="120"
+          align="center"
+        />
+        <ElTableColumn
+          prop="createDate"
+          :label="t('assessment.dailyPractice.createDate')"
+          width="150"
+          align="center"
+        />
+        <ElTableColumn :label="t('common.actions')" width="220" align="center" fixed="right">
           <template #default="{ row }">
-            <ElButton link type="primary" size="small" @click="viewProgress(row)">查看进度</ElButton>
-            <ElButton link type="primary" size="small" @click="maintainQuestions(row)">维护习题</ElButton>
-            <ElButton link type="danger" size="small" @click="deleteTopic(row)">删除</ElButton>
+            <ElButton link type="primary" size="small" @click="viewProgress(row)">{{
+              t('assessment.dailyPractice.viewProgress')
+            }}</ElButton>
+            <ElButton link type="primary" size="small" @click="maintainQuestions(row)">{{
+              t('assessment.dailyPractice.maintainQuestions')
+            }}</ElButton>
+            <ElButton link type="danger" size="small" @click="deleteTopic(row)">{{
+              t('common.delete')
+            }}</ElButton>
           </template>
         </ElTableColumn>
       </ElTable>
@@ -42,19 +77,16 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
-import {
-  ElTable,
-  ElTableColumn,
-  ElButton,
-  ElPagination,
-  ElTag,
-} from 'element-plus';
+import { ElTable, ElTableColumn, ElButton, ElPagination, ElTag } from 'element-plus';
 import { Plus, DocumentCopy } from '@element-plus/icons-vue';
+import { useI18n } from '@vben/locales';
+
+const { t } = useI18n();
 
 interface PracticeTopic {
   id: number;
   topicName: string;
-  source: '题库导入' | '手动创建';
+  source: 'fromBank' | 'manual';
   questionCount: number;
   creator: string;
   createDate: string;
@@ -66,18 +98,18 @@ const pageSize = ref(10);
 const mockPracticeData = ref<PracticeTopic[]>([
   {
     id: 1,
-    topicName: '内科学-呼吸系统疾病-强化练习',
-    source: '题库导入',
+    topicName: t('assessment.dailyPractice.mockData.name1'),
+    source: 'fromBank',
     questionCount: 150,
-    creator: '张三',
+    creator: t('assessment.dailyPractice.mockData.creator1'),
     createDate: '2025-08-01',
   },
   {
     id: 2,
-    topicName: '诊断学-心电图专项突破',
-    source: '手动创建',
+    topicName: t('assessment.dailyPractice.mockData.name2'),
+    source: 'manual',
     questionCount: 50,
-    creator: '李四',
+    creator: t('assessment.dailyPractice.mockData.creator2'),
     createDate: '2025-08-15',
   },
   // Add more mock data to test pagination

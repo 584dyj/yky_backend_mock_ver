@@ -2,17 +2,31 @@
   <div class="p-4 risk-warning">
     <div class="bg-white p-4 rounded">
       <ElTable :data="pagedData" :style="{ width: '100%' }" border>
-        <ElTableColumn prop="name" label="姓名" width="120" />
-        <ElTableColumn prop="class" label="班级" />
-        <ElTableColumn prop="riskLevel" label="风险等级" width="120" align="center">
+        <ElTableColumn prop="name" :label="t('common.name')" width="120" />
+        <ElTableColumn prop="class" :label="t('management.student.class')" />
+        <ElTableColumn
+          prop="riskLevel"
+          :label="t('ai-center.riskWarning.riskLevel')"
+          width="120"
+          align="center"
+        >
           <template #default="{ row }">
-            <ElTag :type="getRiskLevelType(row.riskLevel)">{{ row.riskLevel }}</ElTag>
+            <ElTag :type="getRiskLevelType(row.riskLevel)">{{
+              t('ai-center.riskWarning.levels.' + row.riskLevel)
+            }}</ElTag>
           </template>
         </ElTableColumn>
-        <ElTableColumn prop="avgScore" label="最近考试平均分" width="180" align="center" />
-        <ElTableColumn label="操作" width="180" align="center">
+        <ElTableColumn
+          prop="avgScore"
+          :label="t('ai-center.riskWarning.avgScore')"
+          width="180"
+          align="center"
+        />
+        <ElTableColumn :label="t('common.actions')" width="180" align="center">
           <template #default="{ row }">
-            <ElButton type="primary" size="small" @click="pushLearningPackage(row)">推送学习包</ElButton>
+            <ElButton type="primary" size="small" @click="pushLearningPackage(row)">{{
+              t('ai-center.riskWarning.pushPackage')
+            }}</ElButton>
           </template>
         </ElTableColumn>
       </ElTable>
@@ -32,15 +46,12 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
-import {
-  ElTable,
-  ElTableColumn,
-  ElButton,
-  ElPagination,
-  ElTag,
-} from 'element-plus';
+import { ElTable, ElTableColumn, ElButton, ElPagination, ElTag } from 'element-plus';
+import { useI18n } from '@vben/locales';
 
-type RiskLevel = '高' | '中' | '低';
+const { t } = useI18n();
+
+type RiskLevel = 'high' | 'medium' | 'low';
 
 interface RiskStudent {
   id: number;
@@ -53,19 +64,19 @@ interface RiskStudent {
 const currentPage = ref(1);
 const pageSize = ref(10);
 
-const mockRiskData = ref<RiskStudent[]>([
+const mockRiskData = computed<RiskStudent[]>(() => [
   {
     id: 1,
-    name: '王小明',
-    class: '2021级临床5班',
-    riskLevel: '高',
+    name: t('management.student.mockData.name1'),
+    class: t('management.student.mockData.class1'),
+    riskLevel: 'high',
     avgScore: 55,
   },
   {
     id: 2,
-    name: '陈静',
-    class: '2021级临床5班',
-    riskLevel: '中',
+    name: t('ai-center.riskWarning.mockData.name1'),
+    class: t('management.student.mockData.class1'),
+    riskLevel: 'medium',
     avgScore: 68,
   },
   // Add more mock data
@@ -81,11 +92,11 @@ const pagedData = computed(() => {
 
 const getRiskLevelType = (level: RiskLevel) => {
   switch (level) {
-    case '高':
+    case 'high':
       return 'danger';
-    case '中':
+    case 'medium':
       return 'warning';
-    case '低':
+    case 'low':
       return 'success';
     default:
       return 'info';

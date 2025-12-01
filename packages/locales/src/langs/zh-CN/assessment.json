@@ -1,6 +1,115 @@
 {
   "title": "考试管理",
-  "dailyPractice": "日常考试",
-  "examManagement": "专业考试",
-  "mockExamCenter": "智能模考"
+  "dailyPractice": {
+    "title": "日常考试",
+    "importFromBank": "从题库导入",
+    "newTopic": "新建专题",
+    "topicName": "专题名称",
+    "source": "来源",
+    "questionCount": "题目数",
+    "creator": "创建人",
+    "createDate": "创建日期",
+    "viewProgress": "查看进度",
+    "maintainQuestions": "维护习题",
+    "sourceType": {
+      "fromBank": "题库导入",
+      "manual": "手动创建"
+    },
+    "mockData": {
+      "name1": "内科学-呼吸系统疾病-强化练习",
+      "creator1": "张三",
+      "name2": "诊断学-心电图专项突破",
+      "creator2": "李四"
+    }
+  },
+  "examManagement": {
+    "title": "专业考试",
+    "dailyTestTitle": "日常测验管理",
+    "termTestTitle": "期中期末考试管理",
+    "createTest": "创建新测验",
+    "testName": "考试名称",
+    "targetClass": "面向班级",
+    "date": "日期",
+    "viewAnalysis": "查看分析小结",
+    "status": {
+      "inProgress": "进行中",
+      "finished": "已结束",
+      "toBePublished": "待发布"
+    },
+    "mockData": {
+      "name1": "临床医学2024期中测试",
+      "class1": "2021级临床5班",
+      "name2": "基础医学入门测验",
+      "class2": "2022级全体",
+      "name3": "药理学专项练习",
+      "class3": "2021级药学1班"
+    }
+  },
+  "mockExamCenter": {
+    "title": "模拟卷管理",
+    "create": "创建新模考",
+    "status": {
+      "published": "已发布",
+      "draft": "草稿"
+    },
+    "totalScore": "总分",
+    "questionCount": "题数",
+    "duration": "时长",
+    "minutes": "分钟",
+    "createdAt": "创建于",
+    "opensAt": "开放",
+    "tooltip": {
+      "preview": "预览试卷详情",
+      "edit": "编辑配置",
+      "unpublish": "下线试卷",
+      "publish": "发布试卷",
+      "delete": "删除试卷"
+    },
+    "createDialogTitle": "生成新模拟卷",
+    "editDialogTitle": "编辑试卷配置",
+    "publishDialogTitle": "发布试卷",
+    "previewDrawerTitle": "试卷详情预览",
+    "form": {
+      "name": "试卷名称",
+      "namePlaceholder": "请输入名称",
+      "a1Count": "A1型题数量",
+      "a2Count": "A2型题数量",
+      "a3a4Count": "A3/A4型题组",
+      "b1Count": "B1型题组数量",
+      "totalScore": "试卷总分",
+      "description": "描述",
+      "duration": "时长(分钟)",
+      "examDuration": "考试时长",
+      "startTime": "开始时间",
+      "startTimePlaceholder": "选择开始时间",
+      "endTime": "结束时间",
+      "endTimePlaceholder": "选择结束时间",
+      "studentIds": "指定学生ID",
+      "studentIdsPlaceholder": "逗号分隔，留空则全员可见"
+    },
+    "publishWarning": "发布后学生即可见，请确认时间范围。",
+    "confirmPublish": "确认发布",
+    "questionCountLabel": "{label} ({count}题)",
+    "answerLabel": "答案",
+    "explanationLabel": "解析",
+    "questionTypes": {
+      "a1": "A1 型题",
+      "a2": "A2 型题",
+      "a3a4": "A3/A4 型题",
+      "b1": "B1 型题",
+      "x": "X 型题"
+    },
+    "fetchFailed": "获取列表失败",
+    "validation": {
+      "nameRequired": "请输入名称",
+      "timeRequired": "请选择起止时间"
+    },
+    "createSuccess": "生成成功",
+    "loadDetailFailed": "加载详情失败",
+    "publishSuccess": "发布成功",
+    "confirmUnpublish": "确定要下线 “{name}” 吗？下线后考生将无法访问。",
+    "unpublishSuccess": "已下线",
+    "confirmDelete": "确定要删除 “{name}” 吗？此操作不可恢复。",
+    "danger": "危险"
+  }
 }

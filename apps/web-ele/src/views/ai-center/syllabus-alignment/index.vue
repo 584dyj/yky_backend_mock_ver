@@ -1,20 +1,44 @@
 <template>
   <div class="p-4 syllabus-alignment">
     <div class="bg-white p-4 rounded">
-       <div class="flex items-center mb-4">
-        <ElButton :icon="Upload" @click="uploadSyllabus">上传教学大纲</ElButton>
-        <ElButton type="primary" :icon="Search" @click="startAnalysis" class="ml-2">开始分析</ElButton>
+      <div class="flex items-center mb-4">
+        <ElButton :icon="Upload" @click="uploadSyllabus">{{
+          t('ai-center.syllabusAlignment.uploadSyllabus')
+        }}</ElButton>
+        <ElButton type="primary" :icon="Search" @click="startAnalysis" class="ml-2">{{
+          t('ai-center.syllabusAlignment.startAnalysis')
+        }}</ElButton>
       </div>
 
       <ElTable :data="pagedData" :style="{ width: '100%' }" border>
-        <ElTableColumn prop="chapter" label="大纲章节" />
-        <ElTableColumn prop="requirement" label="要求" width="120" />
-        <ElTableColumn prop="coverage" label="题库覆盖率" width="200">
-           <template #default="{ row }">
+        <ElTableColumn
+          prop="chapter"
+          :label="t('ai-center.syllabusAlignment.chapter')"
+        />
+        <ElTableColumn
+          prop="requirement"
+          :label="t('ai-center.syllabusAlignment.requirement')"
+          width="120"
+        >
+          <template #default="{ row }">
+            {{ t('ai-center.syllabusAlignment.requirements.' + row.requirement) }}
+          </template>
+        </ElTableColumn>
+        <ElTableColumn
+          prop="coverage"
+          :label="t('ai-center.syllabusAlignment.coverage')"
+          width="200"
+        >
+          <template #default="{ row }">
             <ElProgress :percentage="row.coverage" :stroke-width="10" />
           </template>
         </ElTableColumn>
-        <ElTableColumn prop="questionCount" label="题目数量" width="120" align="center" />
+        <ElTableColumn
+          prop="questionCount"
+          :label="t('ai-center.syllabusAlignment.questionCount')"
+          width="120"
+          align="center"
+        />
       </ElTable>
 
       <div class="flex justify-end mt-4">
@@ -32,19 +56,16 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
-import {
-  ElTable,
-  ElTableColumn,
-  ElButton,
-  ElPagination,
-  ElProgress,
-} from 'element-plus';
+import { ElTable, ElTableColumn, ElButton, ElPagination, ElProgress } from 'element-plus';
 import { Upload, Search } from '@element-plus/icons-vue';
+import { useI18n } from '@vben/locales';
+
+const { t } = useI18n();
 
 interface AnalysisData {
   id: number;
   chapter: string;
-  requirement: '掌握' | '熟悉' | '了解';
+  requirement: 'master' | 'familiar' | 'understand';
   coverage: number;
   questionCount: number;
 }
@@ -55,22 +76,22 @@ const pageSize = ref(10);
 const mockAnalysisData = ref<AnalysisData[]>([
   {
     id: 1,
-    chapter: '第一章：总论',
-    requirement: '掌握',
+    chapter: t('ai-center.syllabusAlignment.mockData.chapter1'),
+    requirement: 'master',
     coverage: 95,
     questionCount: 50,
   },
   {
     id: 2,
-    chapter: '第二章：心血管系统',
-    requirement: '掌握',
+    chapter: t('ai-center.syllabusAlignment.mockData.chapter2'),
+    requirement: 'master',
     coverage: 70,
     questionCount: 88,
   },
   {
     id: 3,
-    chapter: '第三章：呼吸系统',
-    requirement: '熟悉',
+    chapter: t('ai-center.syllabusAlignment.mockData.chapter3'),
+    requirement: 'familiar',
     coverage: 45,
     questionCount: 35,
   },

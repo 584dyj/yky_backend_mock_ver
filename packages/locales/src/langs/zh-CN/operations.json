@@ -1,5 +1,50 @@
 {
   "title": "平台运维",
-  "announcements": "通知公告",
-  "userFeedback": "用户反馈"
+  "userFeedback": {
+    "title": "用户反馈",
+    "status": {
+      "all": "所有状态",
+      "pending": "待处理",
+      "processing": "处理中",
+      "accepted": "已采纳"
+    },
+    "content": "反馈内容",
+    "submitter": "反馈人",
+    "feedbackType": "反馈类型",
+    "type": {
+      "bugReport": "题目纠错",
+      "suggestion": "功能建议",
+      "problem": "问题反馈"
+    },
+    "mockData": {
+      "content1": "关于高血压的诊断标准这道题的解析有误...",
+      "content2": "建议增加夜间模式",
+      "content3": "考试的时候偶尔会卡顿",
+      "submitter1": "张三",
+      "submitter2": "李四",
+      "submitter3": "王五"
+    }
+  },
+  "announcements": {
+    "title": "通知公告",
+    "new": "新建公告",
+    "publisher": "发布人",
+    "scope": "发布范围",
+    "publishTime": "发布时间",
+    "withdraw": "撤回",
+    "status": {
+      "published": "已发布",
+      "draft": "草稿"
+    },
+    "mockData": {
+      "title1": "关于国庆节放假期间练习安排的通知",
+      "title2": "内科学第一次摸底测试即将开始",
+      "title3": "平台新功能上线预告",
+      "publisher1": "教务处",
+      "publisher2": "王老师",
+      "publisher3": "管理员",
+      "scope1": "全平台",
+      "scope2": "2021级临床5班"
+    }
+  }
 }

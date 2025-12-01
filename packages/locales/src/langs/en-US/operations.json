@@ -1,5 +1,50 @@
 {
   "title": "Platform Operations",
-  "announcements": "Announcements",
-  "userFeedback": "User Feedback"
+  "userFeedback": {
+    "title": "User Feedback",
+    "status": {
+      "all": "All Statuses",
+      "pending": "Pending",
+      "processing": "Processing",
+      "accepted": "Accepted"
+    },
+    "content": "Feedback Content",
+    "submitter": "Submitter",
+    "feedbackType": "Feedback Type",
+    "type": {
+      "bugReport": "Bug Report",
+      "suggestion": "Feature Suggestion",
+      "problem": "Problem Feedback"
+    },
+    "mockData": {
+      "content1": "There's an error in the explanation of the diagnostic criteria for hypertension.",
+      "content2": "we need night mode for better user experience during late hours.",
+      "content3": "The exam sometimes freezes.",
+      "submitter1": "Zhang San",
+      "submitter2": "Li Si",
+      "submitter3": "Wang Wu"
+    }
+  },
+  "announcements": {
+    "title": "Announcements",
+    "new": "New Announcement",
+    "publisher": "Publisher",
+    "scope": "Scope",
+    "publishTime": "Publish Time",
+    "withdraw": "Withdraw",
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "mockData": {
+      "title1": "Notice on practice arrangements during the National Day holiday",
+      "title2": "First internal medicine test is about to begin",
+      "title3": "Platform new feature launch preview",
+      "publisher1": "Academic Affairs Office",
+      "publisher2": "Teacher Wang",
+      "publisher3": "Administrator",
+      "scope1": "All Platforms",
+      "scope2": "Class 5, Clinical Medicine, Grade 2021"
+    }
+  }
 }

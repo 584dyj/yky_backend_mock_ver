@@ -1,7 +1,121 @@
 {
   "title": "基础数据",
-  "course": "教学科目",
-  "questionBank": "题库生成",
-  "student": "学生数据",
-  "teacher": "教师数据"
+  "course": {
+    "title": "教学科目",
+    "add": "添加新课程",
+    "edit": "编辑课程",
+    "publish": "上架课程",
+    "unpublish": "下架课程",
+    "editInfo": "修改信息",
+    "delete": "删除课程",
+    "titleLabel": "课程标题",
+    "titlePlaceholder": "请输入课程标题",
+    "descriptionLabel": "课程描述",
+    "descriptionPlaceholder": "请输入课程描述",
+    "status": {
+      "published": "已上架",
+      "unpublished": "已下架"
+    },
+    "validation": {
+      "titleRequired": "课程标题不能为空",
+      "descriptionRequired": "课程描述不能为空"
+    },
+    "confirmStatusChangeTitle": "状态变更确认",
+    "confirmStatusChange": "确定要{action}《{title}》这门课程吗？",
+    "statusChangeSuccess": "{action}成功!",
+    "confirmDelete": "确定要删除这门课程吗？此操作不可撤销。",
+    "deleteSuccess": "删除成功!",
+    "addSuccess": "课程添加成功！",
+    "updateSuccess": "课程更新成功！",
+    "formError": "请检查表单输入！",
+    "mockData": {
+      "title1": "内科学",
+      "desc1": "系统阐述内科学常见疾病的病因...",
+      "title2": "药理学",
+      "desc2": "研究药物与机体相互作用及其规律...",
+      "title3": "儿科学",
+      "desc3": "全面系统地阐述了儿科疾病的诊断...",
+      "title4": "外科学",
+      "desc4": "是临床医学的一个重要学科...",
+      "title5": "病理学",
+      "desc5": "研究疾病发生的原因、发生机制...",
+      "title6": "解剖学",
+      "desc6": "是研究正常人体形态结构的科学..."
+    }
+  },
+  "questionBank": {
+    "title": "题库生成",
+    "searchPlaceholder": "搜索教材名称...",
+    "generate": "生成题库",
+    "smartTagging": "智能打标签",
+    "material": "教材",
+    "generateDate": "生成日期",
+    "progress": "进度",
+    "status": {
+      "generating": "生成中",
+      "completed": "已完成",
+      "waiting": "等待中",
+      "failed": "失败"
+    },
+    "mockData": {
+      "name1": "基础医学概论（第九版）",
+      "childName1": "第一章：绪论",
+      "name2": "内科学（第十版）"
+    },
+    "uploadSuccess": "文件已上传，题目正在后台生成中，请稍后查看！",
+    "uploadFailed": "上传失败",
+    "fileNotEmpty": "文件不能为空",
+    "requestFailed": "请求失败，状态码",
+    "networkError": "网络请求出错，请检查服务器连接"
+  },
+  "student": {
+    "title": "学生数据",
+    "add": "添加学生",
+    "syncData": "从数据中心同步",
+    "searchPlaceholder": "按姓名或学号搜索",
+    "studentId": "学号",
+    "phone": "手机号",
+    "college": "学院",
+    "major": "专业",
+    "grade": "年级",
+    "class": "班级",
+    "mockData": {
+      "name1": "王小明",
+      "name2": "李静",
+      "name3": "赵四",
+      "school1": "南昌大学",
+      "college1": "第一临床医学院",
+      "major1": "临床医学",
+      "grade1": "2021级",
+      "class1": "临床5班",
+      "school2": "外校",
+      "college2": "赣南医学院",
+      "major2": "麻醉学",
+      "grade2": "2022级",
+      "class2": "麻醉1班"
+    }
+  },
+  "teacher": {
+    "title": "教师数据",
+    "add": "添加教师",
+    "searchPlaceholder": "按姓名或教工号搜索",
+    "teacherId": "教工号",
+    "professionalTitle": "职称",
+    "rank": "职级",
+    "duties": "职务",
+    "mockData": {
+      "name1": "张三",
+      "name2": "李四",
+      "name3": "王五",
+      "title1": "教授",
+      "title2": "副教授",
+      "title3": "主治医师",
+      "rank1": "三级",
+      "rank2": "四级",
+      "rank3": "七级",
+      "duties1": "博士生导师",
+      "duties2": "硕士生导师",
+      "duties3": "教学秘书"
+    }
+  }
 }

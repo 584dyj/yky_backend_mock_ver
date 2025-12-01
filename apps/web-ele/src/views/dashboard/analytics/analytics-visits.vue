@@ -1,12 +1,20 @@
 <script lang="ts" setup>
 import type { EchartsUIType } from '@vben/plugins/echarts';
 
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, computed } from 'vue';
+import { useI18n } from '@vben/locales';
 
 import { EchartsUI, useEcharts } from '@vben/plugins/echarts';
 
+const { t } = useI18n();
 const chartRef = ref<EchartsUIType>();
 const { renderEcharts } = useEcharts(chartRef);
+
+const xAxisData = computed(() =>
+  Array.from({ length: 12 }).map((_item, index) =>
+    t('dashboard.analytics.month', { month: index + 1 }),
+  ),
+);
 
 onMounted(() => {
   renderEcharts({
@@ -38,7 +46,7 @@ onMounted(() => {
       trigger: 'axis',
     },
     xAxis: {
-      data: Array.from({ length: 12 }).map((_item, index) => `${index + 1}月`),
+      data: xAxisData.value,
       type: 'category',
     },
     yAxis: {

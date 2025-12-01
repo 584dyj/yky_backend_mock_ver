@@ -1,6 +1,115 @@
 {
-  "title": "Examination & Assessment",
-  "dailyPractice": "Daily Practice",
-  "examManagement": "Exam Management",
-  "mockExamCenter": "Intelligent Mock Exam Center"
+  "title": "Examination",
+  "dailyPractice": {
+    "title": "Daily Practice",
+    "importFromBank": "Import from Bank",
+    "newTopic": "New Topic",
+    "topicName": "Topic Name",
+    "source": "Source",
+    "questionCount": "Questions",
+    "creator": "Creator",
+    "createDate": "Create Date",
+    "viewProgress": "View Progress",
+    "maintainQuestions": "Maintain Questions",
+    "sourceType": {
+      "fromBank": "From Bank",
+      "manual": "Manual"
+    },
+    "mockData": {
+      "name1": "Internal Medicine - Respiratory System - Intensive Practice",
+      "creator1": "Zhang San",
+      "name2": "Diagnostics - ECG Special Breakthrough",
+      "creator2": "Li Si"
+    }
+  },
+  "examManagement": {
+    "title": "Exam Management",
+    "dailyTestTitle": "Daily Test Management",
+    "termTestTitle": "Mid-term/Final Exam Management",
+    "createTest": "Create New Test",
+    "testName": "Test Name",
+    "targetClass": "Target Class",
+    "date": "Date",
+    "viewAnalysis": "View Analysis",
+    "status": {
+      "inProgress": "In Progress",
+      "finished": "Finished",
+      "toBePublished": "To Be Published"
+    },
+    "mockData": {
+      "name1": "Clinical Medicine 2024 Mid-term Test",
+      "class1": "Grade 2021 Clinical Class 5",
+      "name2": "Basic Medicine Introductory Test",
+      "class2": "Grade 2022 All",
+      "name3": "Pharmacology Special Practice",
+      "class3": "Grade 2021 Pharmacy Class 1"
+    }
+  },
+  "mockExamCenter": {
+    "title": "Mock Exam",
+    "create": "Create New Mock Exam",
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "totalScore": "Total Score",
+    "questionCount": "Questions",
+    "duration": "Duration",
+    "minutes": "min",
+    "createdAt": "Created At",
+    "opensAt": "Opens At",
+    "tooltip": {
+      "preview": "Preview Exam Paper",
+      "edit": "Edit Configuration",
+      "unpublish": "Unpublish Exam",
+      "publish": "Publish Exam",
+      "delete": "Delete Exam"
+    },
+    "createDialogTitle": "Generate New Mock Exam",
+    "editDialogTitle": "Edit Exam Configuration",
+    "publishDialogTitle": "Publish Exam",
+    "previewDrawerTitle": "Exam Paper Preview",
+    "form": {
+      "name": "Exam Name",
+      "namePlaceholder": "Please enter a name",
+      "a1Count": "A1 Questions",
+      "a2Count": "A2 Questions",
+      "a3a4Count": "A3/A4 Questions",
+      "b1Count": "B1 Questions",
+      "totalScore": "Total Score",
+      "description": "Description",
+      "duration": "Duration (minutes)",
+      "examDuration": "Exam Duration",
+      "startTime": "Start Time",
+      "startTimePlaceholder": "Select start time",
+      "endTime": "End Time",
+      "endTimePlaceholder": "Select end time",
+      "studentIds": "Assign to Student IDs",
+      "studentIdsPlaceholder": "Comma-separated, leave blank for all"
+    },
+    "publishWarning": "Once published, it will be visible to students. Please confirm the time range.",
+    "confirmPublish": "Confirm Publish",
+    "questionCountLabel": "{label} ({count} questions)",
+    "answerLabel": "Answer",
+    "explanationLabel": "Explanation",
+    "questionTypes": {
+      "a1": "A1 Type",
+      "a2": "A2 Type",
+      "a3a4": "A3/A4 Type",
+      "b1": "B1 Type",
+      "x": "X Type"
+    },
+    "fetchFailed": "Failed to fetch list",
+    "validation": {
+      "nameRequired": "Please enter a name",
+      "timeRequired": "Please select start and end time"
+    },
+    "createSuccess": "Generation successful",
+    "loadDetailFailed": "Failed to load details",
+    "publishSuccess": "Publish successful",
+    "confirmUnpublish": "Are you sure you want to unpublish “{name}”? Students will not be able to access it.",
+    "unpublishSuccess": "Unpublished",
+    "confirmDelete": "Are you sure you want to delete “{name}”? This action is irreversible.",
+    "danger": "Danger"
+  }
 }

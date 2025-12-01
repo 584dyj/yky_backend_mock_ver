@@ -37,8 +37,8 @@ const text = computed(() => {
 const rootStyle = computed(() => {
   return props.size !== undefined && props.size > 0
     ? {
-        height: `${props.size}px`,
-        width: `${props.size}px`,
+        height: `${props.size - 10}px`,
+        width: `${props.size - 10}px`,
       }
     : {};
 });

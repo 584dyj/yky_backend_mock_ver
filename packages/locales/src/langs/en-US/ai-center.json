@@ -1,7 +1,98 @@
 {
   "title": "AI Center",
-  "questionReview": "AI Question Review",
-  "studentDashboard": "Student Situation Dashboard",
-  "riskWarning": "Risk Warning",
-  "syllabusAlignment": "Syllabus Alignment"
+  "questionReview": {
+    "title": "Question Review",
+    "source": "Source",
+    "selectSource": "Select Source",
+    "type": "Type",
+    "selectType": "Select Type",
+    "noPending": "No questions to review",
+    "unknownSource": "Unknown",
+    "difficulty": "Difficulty",
+    "explanation": "Explanation",
+    "noExplanation": "No explanation",
+    "approve": "Approve",
+    "reject": "Reject",
+    "editAndApprove": "Edit and Approve",
+    "stem": "Stem",
+    "options": "Options (one per line)",
+    "correctAnswer": "Correct Answer (e.g., A or A,B)",
+    "answerPlaceholder": "e.g.: A",
+    "fetchListFailed": "Failed to fetch question list",
+    "fetchSourceFailed": "Failed to fetch source list",
+    "fetchTypeFailed": "Failed to fetch type list",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "editedAndApproved": "Edited and approved",
+    "reviewSuccess": "Question {action}",
+    "reviewFailed": "Operation failed, please try again"
+  },
+  "studentDashboard": {
+    "title": "Student Dashboard",
+    "filterTitle": "Filters",
+    "grade": "Grade",
+    "selectGrade": "Select Grade",
+    "grade2021": "Grade 2021",
+    "grade2022": "Grade 2022",
+    "major": "Major",
+    "selectMajor": "Select Major",
+    "majorClinical": "Clinical Medicine",
+    "majorAnesthesia": "Anesthesiology",
+    "class": "Class",
+    "selectClass": "Select Class",
+    "class5": "Clinical Class 5",
+    "class1": "Anesthesia Class 1",
+    "exam": "Exam",
+    "selectExam": "Select Exam (Optional)",
+    "examMidterm": "Mid-term Test",
+    "examPractice": "Practice",
+    "avgScore": "Average Score",
+    "maxScore": "Max Score",
+    "passRate": "Pass Rate",
+    "topErrors": "Top 10 Errors",
+    "rank": "Rank",
+    "questionContent": "Question Content",
+    "errorCount": "Error Count",
+    "errorRate": "Error Rate",
+    "scoreDistribution": "Score Distribution",
+    "scoreRange": "Score Range",
+    "mockData": {
+      "q1": "Regarding the diagnostic criteria for hypertension...",
+      "q2": "The P wave in the electrocardiogram represents...",
+      "q3": "Which of the following drugs are β-blockers?"
+    }
+  },
+  "riskWarning": {
+    "title": "Risk Warning",
+    "riskLevel": "Risk Level",
+    "avgScore": "Recent Avg Score",
+    "pushPackage": "Push Learning Package",
+    "levels": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "mockData": {
+      "name1": "Chen Jing"
+    }
+  },
+  "syllabusAlignment": {
+    "title": "Syllabus Alignment",
+    "uploadSyllabus": "Upload Syllabus",
+    "startAnalysis": "Start Analysis",
+    "chapter": "Chapter",
+    "requirement": "Requirement",
+    "coverage": "Coverage",
+    "questionCount": "Questions",
+    "requirements": {
+      "master": "Master",
+      "familiar": "Familiar",
+      "understand": "Understand"
+    },
+    "mockData": {
+      "chapter1": "Chapter 1: Introduction",
+      "chapter2": "Chapter 2: Cardiovascular System",
+      "chapter3": "Chapter 3: Respiratory System"
+    }
+  }
 }

@@ -15,7 +15,7 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         meta: {
-          title: $t('operations.announcements'),
+          title: $t('operations.announcements.title'),
         },
         name: 'Announcements',
         path: '/operations/announcements',
@@ -23,7 +23,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('operations.userFeedback'),
+          title: $t('operations.userFeedback.title'),
         },
         name: 'UserFeedback',
         path: '/operations/user-feedback',

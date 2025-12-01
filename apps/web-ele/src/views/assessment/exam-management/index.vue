@@ -1,26 +1,43 @@
 <template>
   <div class="p-4 exam-management">
     <ElTabs v-model="activeTab">
-      <ElTabPane label="日常测验管理" name="daily">
+      <ElTabPane :label="t('assessment.examManagement.dailyTestTitle')" name="daily">
         <div class="bg-white p-4 rounded">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-xl font-bold">日常测验管理</h2>
-            <ElButton type="primary" :icon="Plus" @click="createTest">创建新测验</ElButton>
+            <h2 class="text-xl font-bold">{{ t('assessment.examManagement.dailyTestTitle') }}</h2>
+            <ElButton type="primary" :icon="Plus" @click="createTest">{{
+              t('assessment.examManagement.createTest')
+            }}</ElButton>
           </div>
 
           <ElTable :data="pagedData" :style="{ width: '100%' }" border>
-            <ElTableColumn type="index" label="#" width="80" />
-            <ElTableColumn prop="testName" label="考试名称" />
-            <ElTableColumn prop="status" label="状态" width="120" align="center">
+            <ElTableColumn type="index" :label="t('common.index')" width="80" />
+            <ElTableColumn
+              prop="testName"
+              :label="t('assessment.examManagement.testName')"
+            />
+            <ElTableColumn prop="status" :label="t('common.status')" width="120" align="center">
               <template #default="{ row }">
-                <ElTag :type="getStatusType(row.status)">{{ row.status }}</ElTag>
+                <ElTag :type="getStatusType(row.status)">{{
+                  t('assessment.examManagement.status.' + row.status)
+                }}</ElTag>
               </template>
             </ElTableColumn>
-            <ElTableColumn prop="targetClass" label="面向班级" />
-            <ElTableColumn prop="date" label="日期" width="150" align="center" />
-            <ElTableColumn label="操作" width="180" align="center">
+            <ElTableColumn
+              prop="targetClass"
+              :label="t('assessment.examManagement.targetClass')"
+            />
+            <ElTableColumn
+              prop="date"
+              :label="t('assessment.examManagement.date')"
+              width="150"
+              align="center"
+            />
+            <ElTableColumn :label="t('common.actions')" width="180" align="center">
               <template #default="{ row }">
-                <ElButton link type="primary" size="small" @click="viewAnalysis(row)">查看分析小结</ElButton>
+                <ElButton link type="primary" size="small" @click="viewAnalysis(row)">{{
+                  t('assessment.examManagement.viewAnalysis')
+                }}</ElButton>
               </template>
             </ElTableColumn>
           </ElTable>
@@ -36,10 +53,10 @@
           </div>
         </div>
       </ElTabPane>
-      <ElTabPane label="期中期末考试管理" name="term">
+      <ElTabPane :label="t('assessment.examManagement.termTestTitle')" name="term">
         <!-- Term exam management content goes here -->
         <div class="p-4 bg-white rounded">
-          待开发...
+          {{ t('common.toBeDeveloped') }}
         </div>
       </ElTabPane>
     </ElTabs>
@@ -58,8 +75,11 @@ import {
   ElTag,
 } from 'element-plus';
 import { Plus } from '@element-plus/icons-vue';
+import { useI18n } from '@vben/locales';
 
-type TestStatus = '进行中' | '已结束' | '待发布';
+const { t } = useI18n();
+
+type TestStatus = 'inProgress' | 'finished' | 'toBePublished';
 
 interface TestData {
   id: number;
@@ -76,23 +96,23 @@ const pageSize = ref(10);
 const mockTestData = ref<TestData[]>([
   {
     id: 1,
-    testName: '临床医学2024期中测试',
-    status: '进行中',
-    targetClass: '2021级临床5班',
+    testName: t('assessment.examManagement.mockData.name1'),
+    status: 'inProgress',
+    targetClass: t('assessment.examManagement.mockData.class1'),
     date: '2024-10-15',
   },
   {
     id: 2,
-    testName: '基础医学入门测验',
-    status: '已结束',
-    targetClass: '2022级全体',
+    testName: t('assessment.examManagement.mockData.name2'),
+    status: 'finished',
+    targetClass: t('assessment.examManagement.mockData.class2'),
     date: '2024-09-20',
   },
   {
     id: 3,
-    testName: '药理学专项练习',
-    status: '待发布',
-    targetClass: '2021级药学1班',
+    testName: t('assessment.examManagement.mockData.name3'),
+    status: 'toBePublished',
+    targetClass: t('assessment.examManagement.mockData.class3'),
     date: '2024-11-01',
   },
   // Add more mock data
@@ -108,11 +128,11 @@ const pagedData = computed(() => {
 
 const getStatusType = (status: TestStatus) => {
   switch (status) {
-    case '进行中':
+    case 'inProgress':
       return 'primary';
-    case '已结束':
+    case 'finished':
       return 'info';
-    case '待发布':
+    case 'toBePublished':
       return 'warning';
     default:
       return undefined;

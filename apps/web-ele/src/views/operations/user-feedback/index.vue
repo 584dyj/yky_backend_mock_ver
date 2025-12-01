@@ -2,23 +2,47 @@
   <div class="p-4 user-feedback-center">
     <div class="bg-white p-4 rounded">
       <div class="flex justify-start mb-4">
-        <ElSelect v-model="filterStatus" placeholder="所有状态" clearable style="width: 150px">
-          <ElOption label="待处理" value="pending" />
-          <ElOption label="处理中" value="processing" />
-          <ElOption label="已采纳" value="accepted" />
+        <ElSelect
+          v-model="filterStatus"
+          :placeholder="t('operations.userFeedback.status.all')"
+          clearable
+          style="width: 150px"
+        >
+          <ElOption :label="t('operations.userFeedback.status.pending')" value="pending" />
+          <ElOption :label="t('operations.userFeedback.status.processing')" value="processing" />
+          <ElOption :label="t('operations.userFeedback.status.accepted')" value="accepted" />
         </ElSelect>
       </div>
 
       <ElTable :data="pagedData" :style="{ width: '100%' }" border>
-        <ElTableColumn prop="content" label="反馈内容" show-overflow-tooltip />
-        <ElTableColumn prop="submitter" label="反馈人" width="120" />
-        <ElTableColumn prop="feedbackType" label="反馈类型" width="150" />
-        <ElTableColumn prop="status" label="状态" width="120" align="center">
+        <ElTableColumn
+          prop="content"
+          :label="t('operations.userFeedback.content')"
+          show-overflow-tooltip
+        />
+        <ElTableColumn prop="submitter" :label="t('operations.userFeedback.submitter')" width="120" />
+        <ElTableColumn
+          prop="feedbackType"
+          :label="t('operations.userFeedback.feedbackType')"
+          width="150"
+        >
           <template #default="{ row }">
-            <ElTag :type="getStatusType(row.status)">{{ row.status }}</ElTag>
+            {{ t('operations.userFeedback.type.' + row.feedbackType) }}
           </template>
         </ElTableColumn>
-        <ElTableColumn prop="submissionTime" label="提交时间" width="180" align="center" />
+        <ElTableColumn prop="status" :label="t('common.status')" width="120" align="center">
+          <template #default="{ row }">
+            <ElTag :type="getStatusType(row.status)">{{
+              t('operations.userFeedback.status.' + row.status)
+            }}</ElTag>
+          </template>
+        </ElTableColumn>
+        <ElTableColumn
+          prop="submissionTime"
+          :label="t('common.submissionTime')"
+          width="180"
+          align="center"
+        />
       </ElTable>
 
       <div class="flex justify-end mt-4">
@@ -36,17 +60,14 @@
 
 <script lang="ts" setup>
 import { ref, computed } from 'vue';
-import {
-  ElTable,
-  ElTableColumn,
-  ElSelect,
-  ElOption,
-  ElPagination,
-  ElTag,
-} from 'element-plus';
+import { ElTable, ElTableColumn, ElSelect, ElOption, ElPagination, ElTag } from 'element-plus';
 
-type FeedbackStatus = '待处理' | '已采纳' | '处理中';
-type FeedbackType = '题目纠错' | '功能建议' | '问题反馈';
+import { useI18n } from '@vben/locales';
+
+const { t } = useI18n();
+
+type FeedbackStatus = 'pending' | 'accepted' | 'processing';
+type FeedbackType = 'bugReport' | 'suggestion' | 'problem';
 
 interface Feedback {
   id: number;
@@ -64,26 +85,26 @@ const pageSize = ref(10);
 const mockFeedbackData = ref<Feedback[]>([
   {
     id: 1,
-    content: '关于高血压的诊断标准这道题的解析有误...',
-    submitter: '张三',
-    feedbackType: '题目纠错',
-    status: '待处理',
+    content: '关于高血压的诊断标准这道题的解析有误。',
+    submitter: '罗仕琦',
+    feedbackType: 'bugReport',
+    status: 'pending',
     submissionTime: '2024-09-29',
   },
   {
     id: 2,
-    content: '建议增加夜间模式',
-    submitter: '李四',
-    feedbackType: '功能建议',
-    status: '已采纳',
+    content: 'we need night mode for better user experience during late hours.',
+    submitter: 'cooper james',
+    feedbackType: 'suggestion',
+    status: 'accepted',
     submissionTime: '2024-09-27',
   },
   {
     id: 3,
-    content: '考试的时候偶尔会卡顿',
-    submitter: '王五',
-    feedbackType: '问题反馈',
-    status: '处理中',
+    content: '考试过程中有时会卡顿。',
+    submitter: '黄永懿',
+    feedbackType: 'problem',
+    status: 'processing',
     submissionTime: '2024-09-26',
   },
   // Add more mock data
@@ -93,9 +114,8 @@ const filteredData = computed(() => {
   if (!filterStatus.value) {
     return mockFeedbackData.value;
   }
-  return mockFeedbackData.value.filter(item => item.status === filterStatus.value);
+  return mockFeedbackData.value.filter((item) => item.status === filterStatus.value);
 });
-
 
 const totalItems = computed(() => filteredData.value.length);
 
@@ -107,11 +127,11 @@ const pagedData = computed(() => {
 
 const getStatusType = (status: FeedbackStatus) => {
   switch (status) {
-    case '待处理':
+    case 'pending':
       return 'warning';
-    case '已采纳':
+    case 'accepted':
       return 'success';
-    case '处理中':
+    case 'processing':
       return 'primary';
     default:
       return 'info';
@@ -121,7 +141,6 @@ const getStatusType = (status: FeedbackStatus) => {
 const handlePageChange = (page: number) => {
   currentPage.value = page;
 };
-
 </script>
 
 <style scoped>

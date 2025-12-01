@@ -2,6 +2,9 @@
 import type { AnalysisOverviewItem } from '@vben/common-ui';
 import type { TabOption } from '@vben/types';
 
+import { computed } from 'vue';
+import { useI18n } from '@vben/locales';
+
 import {
   AnalysisChartCard,
   AnalysisChartsTabs,
@@ -20,47 +23,49 @@ import AnalyticsVisitsSales from './analytics-visits-sales.vue';
 import AnalyticsVisitsSource from './analytics-visits-source.vue';
 import AnalyticsVisits from './analytics-visits.vue';
 
-const overviewItems: AnalysisOverviewItem[] = [
+const { t } = useI18n();
+
+const overviewItems = computed((): AnalysisOverviewItem[] => [
   {
     icon: SvgCardIcon,
-    title: '用户量',
-    totalTitle: '总用户量',
-    totalValue: 120_000,
-    value: 2000,
+    title: t('dashboard.analytics.userCount'),
+    totalTitle: t('dashboard.analytics.totalUserCount'),
+    totalValue: 8219,
+    value: 432,
   },
   {
     icon: SvgCakeIcon,
-    title: '访问量',
-    totalTitle: '总访问量',
-    totalValue: 500_000,
-    value: 20_000,
+    title: t('dashboard.analytics.visits'),
+    totalTitle: t('dashboard.analytics.totalVisits'),
+    totalValue: 185,
+    value: 169,
   },
   {
     icon: SvgDownloadIcon,
-    title: '下载量',
-    totalTitle: '总下载量',
-    totalValue: 120_000,
-    value: 8000,
+    title: t('dashboard.analytics.downloads'),
+    totalTitle: t('dashboard.analytics.totalDownloads'),
+    totalValue: 52,
+    value: 2,
   },
   {
     icon: SvgBellIcon,
-    title: '使用量',
-    totalTitle: '总使用量',
-    totalValue: 50_000,
-    value: 5000,
+    title: t('dashboard.analytics.usage'),
+    totalTitle: t('dashboard.analytics.totalUsage'),
+    totalValue: 517,
+    value: 114,
   },
-];
+]);
 
-const chartTabs: TabOption[] = [
+const chartTabs = computed((): TabOption[] => [
   {
-    label: '流量趋势',
+    label: t('dashboard.analytics.trafficTrend'),
     value: 'trends',
   },
   {
-    label: '月访问量',
+    label: t('dashboard.analytics.monthlyVisits'),
     value: 'visits',
   },
-];
+]);
 </script>
 
 <template>
@@ -75,16 +80,26 @@ const chartTabs: TabOption[] = [
       </template>
     </AnalysisChartsTabs>
 
-    <div class="mt-5 w-full md:flex">
-      <AnalysisChartCard class="mt-5 md:mr-4 md:mt-0 md:w-1/3" title="访问数量">
+    <!-- <div class="mt-5 w-full md:flex">
+      <AnalysisChartCard
+        class="mt-5 md:mr-4 md:mt-0 md:w-1/3"
+        :title="t('dashboard.analytics.visitsCount')"
+      >
         <AnalyticsVisitsData />
       </AnalysisChartCard>
-      <AnalysisChartCard class="mt-5 md:mr-4 md:mt-0 md:w-1/3" title="访问来源">
+      <AnalysisChartCard
+        class="mt-5 md:mr-4 md:mt-0 md:w-1/3"
+        :title="t('dashboard.analytics.visitsSource')"
+      >
         <AnalyticsVisitsSource />
       </AnalysisChartCard>
-      <AnalysisChartCard class="mt-5 md:mt-0 md:w-1/3" title="访问来源">
+      <AnalysisChartCard
+        class="mt-5 md:mt-0 md:w-1/3"
+        :title="t('dashboard.analytics.visitsSource')"
+      >
         <AnalyticsVisitsSales />
       </AnalysisChartCard>
-    </div>
+    </div> -->
+
   </div>
 </template>

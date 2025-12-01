@@ -57,7 +57,7 @@ withDefaults(defineProps<Props>(), {
       />
       <span
         v-if="!collapsed"
-        class="text-foreground truncate text-nowrap font-semibold"
+        class="text-foreground truncate text-nowrap font-semibold text-[15px]"
       >
         {{ text }}
       </span>

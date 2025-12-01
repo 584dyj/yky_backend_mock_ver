@@ -15,7 +15,7 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         meta: {
-          title: $t('management.course'),
+          title: $t('management.course.title'),
         },
         name: 'CourseManagement',
         path: '/management/course',
@@ -23,7 +23,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('management.questionBank'),
+          title: $t('management.questionBank.title'),
         },
         name: 'QuestionBankManagement',
         path: '/management/question-bank',
@@ -31,7 +31,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('management.student'),
+          title: $t('management.student.title'),
         },
         name: 'StudentManagement',
         path: '/management/student',
@@ -39,7 +39,7 @@ const routes: RouteRecordRaw[] = [
       },
       {
         meta: {
-          title: $t('management.teacher'),
+          title: $t('management.teacher.title'),
         },
         name: 'TeacherManagement',
         path: '/management/teacher',

@@ -1,0 +1,87 @@
+{
+  "workspace": {
+    "header": {
+      "greeting": "早安, {name}, 开始您一天的工作吧！",
+      "weather": "今日晴，20℃ - 32℃！"
+    },
+    "project": {
+      "title": "项目",
+      "item1": { "content": "不要等待机会，而要创造机会。", "group": "开源组" },
+      "item2": { "content": "现在的你决定将来的你。", "group": "算法组" },
+      "item3": { "content": "没有什么才能比努力更重要。", "group": "上班摸鱼" },
+      "item4": { "content": "热情和欲望可以突破一切难关。", "group": "UI" },
+      "item5": { "content": "健康的身体是实现目标的基石。", "group": "技术牛" },
+      "item6": { "content": "路是走出来的，而不是空想出来的。", "group": "架构组" }
+    },
+    "quickNav": {
+      "title": "快捷导航",
+      "item1": { "title": "首页" },
+      "item2": { "title": "仪表盘" },
+      "item3": { "title": "组件" },
+      "item4": { "title": "系统管理" },
+      "item5": { "title": "权限管理" },
+      "item6": { "title": "图表" }
+    },
+    "todo": {
+      "title": "待办事项",
+      "item1": { "content": "审查最近提交到Git仓库的前端代码，确保代码质量和规范。", "title": "审查前端代码提交" },
+      "item2": { "content": "检查并优化系统性能，降低CPU使用率。", "title": "系统性能优化" },
+      "item3": { "content": "进行系统安全检查，确保没有安全漏洞或未授权的访问。", "title": "安全检查" },
+      "item4": { "content": "更新项目中的所有npm依赖包，确保使用最新版本。", "title": "更新项目依赖" },
+      "item5": { "content": "修复用户报告的页面UI显示问题，确保在不同浏览器中显示一致。", "title": "修复UI显示问题" }
+    },
+    "trends": {
+      "title": "最新动态",
+      "item1": { "content": "在 <a>开源组</a> 创建了项目 <a>Vue</a>", "date": "刚刚", "title": "威廉" },
+      "item2": { "content": "关注了 <a>威廉</a>", "date": "1个小时前", "title": "艾文" },
+      "item3": { "content": "发布了 <a>个人动态</a>", "date": "1天前", "title": "克里斯" },
+      "item4": { "content": "发表文章 <a>如何编写一个Vite插件</a>", "date": "2天前", "title": "Vben" },
+      "item5": { "content": "回复了 <a>杰克</a> 的问题 <a>如何进行项目优化？</a>", "date": "3天前", "title": "皮特" },
+      "item6": { "content": "关闭了问题 <a>如何运行项目</a>", "date": "1周前", "title": "杰克" },
+      "item7": { "content": "发布了 <a>个人动态</a>", "title": "威廉" },
+      "item8": { "content": "推送了代码到 <a>Github</a>", "title": "威廉" },
+      "item9": { "content": "发表文章 <a>如何编写使用 Admin Vben</a>", "title": "Vben" }
+    },
+    "visitsSource": {
+      "title": "访问来源"
+    }
+  },
+  "analytics": {
+    "userCount": "用户量",
+    "totalUserCount": "总用户量",
+    "visits": "访问量",
+    "totalVisits": "总访问量",
+    "downloads": "试卷下放量",
+    "totalDownloads": "总试卷下放量",
+    "usage": "使用量",
+    "totalUsage": "总使用量",
+    "trafficTrend": "流量趋势",
+    "monthlyVisits": "月访问量",
+    "visitsCount": "访问数量",
+    "visitsSource": "访问来源",
+    "source": {
+      "searchEngine": "搜索引擎",
+      "direct": "直接访问",
+      "email": "邮件营销",
+      "unionAds": "联盟广告"
+    },
+    "sales": {
+      "outsourcing": "外包",
+      "customization": "定制",
+      "support": "技术支持",
+      "remote": "远程",
+      "businessProportion": "商业占比"
+    },
+    "data": {
+      "visits": "访问",
+      "trend": "趋势",
+      "web": "网页",
+      "mobile": "移动端",
+      "ipad": "iPad",
+      "client": "客户端",
+      "thirdParty": "第三方",
+      "other": "其它"
+    },
+    "month": "{month}月"
+  }
+}
